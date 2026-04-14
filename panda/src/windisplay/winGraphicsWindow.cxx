@@ -2085,6 +2085,10 @@ window_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
       ScreenToClient(hwnd, &point);
       handle_keypress(lookup_key(wparam), point.x, point.y,
                       get_message_time());
+      if (wparam == VK_LWIN || wparam == VK_RWIN) {
+        handle_keypress(KeyboardButton::meta(), point.x, point.y,
+                        get_message_time());
+      }
 
       if ((lparam & 0x40000000) == 0) {
         handle_raw_keypress(lookup_raw_key(lparam), get_message_time());
@@ -2147,6 +2151,10 @@ window_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
       ScreenToClient(hwnd, &point);
       handle_keypress(lookup_key(wparam), point.x, point.y,
                       get_message_time());
+      if (wparam == VK_LWIN || wparam == VK_RWIN) {
+        handle_keypress(KeyboardButton::meta(), point.x, point.y,
+                        get_message_time());
+      }
       handle_raw_keypress(lookup_raw_key(lparam), get_message_time());
 
       // wparam does not contain leftright information for SHIFT, CONTROL, or
@@ -2208,6 +2216,10 @@ window_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
       ScreenToClient(hwnd, &point);
       handle_keypress(lookup_key(wparam), point.x, point.y,
                       get_message_time());
+      if (wparam == VK_LWIN || wparam == VK_RWIN) {
+        handle_keypress(KeyboardButton::meta(), point.x, point.y,
+                        get_message_time());
+      }
 
 /*
  * wparam does not contain leftright information for SHIFT, CONTROL, or ALT,
@@ -2272,6 +2284,9 @@ window_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
         << "keyup: " << wparam << " (" << lookup_key(wparam) << ")\n";
     }
     handle_keyrelease(lookup_key(wparam), get_message_time());
+    if (wparam == VK_LWIN || wparam == VK_RWIN) {
+      handle_keyrelease(KeyboardButton::meta(), get_message_time());
+    }
     handle_raw_keyrelease(lookup_raw_key(lparam), get_message_time());
 
     // wparam does not contain leftright information for SHIFT, CONTROL, or
